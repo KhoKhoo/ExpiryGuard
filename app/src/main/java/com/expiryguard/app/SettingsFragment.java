@@ -1,6 +1,7 @@
 package com.expiryguard.app;
 
 import android.Manifest;
+import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -57,6 +58,17 @@ public class SettingsFragment extends Fragment {
         btnMinus = v.findViewById(R.id.btnDaysMinus);
         btnPlus = v.findViewById(R.id.btnDaysPlus);
         Spinner spinner = v.findViewById(R.id.spinnerTime);
+
+        // account + log out
+        TextView tvAccount = v.findViewById(R.id.tvAccount);
+        User me = new DatabaseHelper(requireContext()).getUser(Prefs.getUserId(requireContext()));
+        if (me != null) tvAccount.setText(getString(R.string.logged_in_as, me.email));
+        v.findViewById(R.id.btnLogout).setOnClickListener(x -> {
+            Prefs.logout(requireContext());
+            Intent i = new Intent(requireContext(), LoginActivity.class);
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(i);
+        });
 
         // switch
         sw.setChecked(Prefs.isEnabled(requireContext()));
