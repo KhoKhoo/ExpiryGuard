@@ -5,6 +5,7 @@ Built with Java, XML layouts and SQLite for the CS 526 Mobile Application Progra
 
 ## Features
 
+- Local **Login / Sign Up** (accounts and passwords stay on this phone; each account sees only its own products)
 - Home screen with three status tiles: **Safe**, **Expiring soon**, **Expired** (tap a tile to filter)
 - Filter by category and sort by date or name
 - Categories: Food & beverages, Cosmetics, Medications, Skin care, Other
@@ -66,7 +67,8 @@ app/src/main/java/com/expiryguard/app/
     AddEditProductActivity    add / edit form
     ProductDetailsActivity    details + countdown
     SettingsActivity / SettingsFragment
-    DatabaseHelper            SQLite (products table)
+    LoginActivity / SignUpActivity   local accounts (PasswordUtils, User)
+    DatabaseHelper            SQLite (products + users tables)
     ExpiryUtils               days-left and status rules
     NotificationHelper / ExpiryReceiver   daily reminder
 app/src/main/res/             layouts, strings, colors, icons

@@ -10,7 +10,8 @@ import androidx.appcompat.app.AppCompatActivity;
 public class SplashActivity extends AppCompatActivity {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable go = () -> {
-        startActivity(new Intent(this, MainActivity.class));
+        Class<?> next = Prefs.isLoggedIn(this) ? MainActivity.class : LoginActivity.class;
+        startActivity(new Intent(this, next));
         finish();
     };
 

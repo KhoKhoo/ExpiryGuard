@@ -8,6 +8,7 @@ public final class Prefs {
     private static final String K_ENABLED = "notifications_enabled";
     private static final String K_WARN = "warn_days";
     private static final String K_HOUR = "check_hour";
+    private static final String K_USER = "current_user_id";
 
     public static final int DEFAULT_WARN = 7;
     public static final int MIN_WARN = 1;
@@ -30,4 +31,10 @@ public final class Prefs {
 
     public static int getHour(Context c) { return sp(c).getInt(K_HOUR, DEFAULT_HOUR); }
     public static void setHour(Context c, int h) { sp(c).edit().putInt(K_HOUR, h).apply(); }
+
+    // Logged-in account (0 = nobody is logged in)
+    public static long getUserId(Context c) { return sp(c).getLong(K_USER, 0L); }
+    public static void setUserId(Context c, long id) { sp(c).edit().putLong(K_USER, id).apply(); }
+    public static boolean isLoggedIn(Context c) { return getUserId(c) > 0; }
+    public static void logout(Context c) { sp(c).edit().remove(K_USER).apply(); }
 }

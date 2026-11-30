@@ -97,4 +97,31 @@
     <string name="notif_one">1 product needs attention</string>
     <string name="notif_many">%1$d products need attention</string>
     <string name="notif_more">+ %1$d more</string>
+
+    <!-- Login / Sign up -->
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Log in to see your products</string>
+    <string name="signup_title">Create account</string>
+    <string name="signup_subtitle">Your products are saved on this phone, under your account</string>
+    <string name="label_full_name">Full name</string>
+    <string name="label_email">Email</string>
+    <string name="label_password">Password</string>
+    <string name="label_confirm_password">Confirm password</string>
+    <string name="hint_full_name">Your name</string>
+    <string name="hint_email">name@example.com</string>
+    <string name="hint_password">At least 6 characters</string>
+    <string name="btn_login">Log in</string>
+    <string name="btn_signup">Sign up</string>
+    <string name="no_account">Don\'t have an account?</string>
+    <string name="have_account">Already have an account?</string>
+    <string name="err_name_required">Please enter your name</string>
+    <string name="err_email_invalid">Enter a valid email address</string>
+    <string name="err_password_short">Password must be at least 6 characters</string>
+    <string name="err_password_mismatch">Passwords do not match</string>
+    <string name="err_email_taken">This email already has an account</string>
+    <string name="err_login_failed">Wrong email or password</string>
+    <string name="msg_account_created">Account created</string>
+    <string name="account_title">Account</string>
+    <string name="logout">Log out</string>
+    <string name="logged_in_as">Logged in as %1$s</string>
 </resources>
